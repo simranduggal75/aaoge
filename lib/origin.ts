@@ -1,0 +1,5 @@
+import { headers } from "next/headers";
+export async function origin() {
+  const h = await headers();
+  return `${h.get("x-forwarded-proto") ?? "http"}://${h.get("x-forwarded-host") ?? h.get("host")}`;
+}
